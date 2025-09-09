@@ -433,7 +433,8 @@ public class PlanetDialog extends BaseDialog implements PlanetInterfaceRenderer{
     @Nullable Sector findLauncher(Sector to){
         if(mode == planetLaunch || to.planet.generator == null) return launchSector;
 
-        Sector candidate = to.planet.generator.findLaunchCandidate(to, launchSector);
+        //修改此处可以从任意区块发射
+        Sector candidate =Vars.state.getSector();
         return candidate == null ? launchSector : candidate;
     }
 

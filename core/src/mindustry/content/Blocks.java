@@ -1923,6 +1923,7 @@ public class Blocks{
             requirements(Category.effect, with(Items.lead, 100, Items.titanium, 75, Items.silicon, 75, Items.plastanium, 30));
             consumePower(3.50f);
             size = 2;
+            speedBoost=3.5f;
             consumeItem(Items.phaseFabric).boost();
         }};
 
@@ -2570,7 +2571,7 @@ public class Blocks{
         rtgGenerator = new ConsumeGenerator("rtg-generator"){{
             requirements(Category.power, with(Items.lead, 100, Items.silicon, 75, Items.phaseFabric, 25, Items.plastanium, 75, Items.thorium, 50));
             size = 2;
-            powerProduction = 4.5f;
+            powerProduction = 15f;
             itemDuration = 60 * 14f;
             envEnabled = Env.any;
             generateEffect = Fx.generatespark;
@@ -2582,13 +2583,13 @@ public class Blocks{
 
         solarPanel = new SolarGenerator("solar-panel"){{
             requirements(Category.power, with(Items.lead, 10, Items.silicon, 8));
-            powerProduction = 0.12f;
+            powerProduction = 5f;
         }};
 
         largeSolarPanel = new SolarGenerator("solar-panel-large"){{
             requirements(Category.power, with(Items.lead, 60, Items.silicon, 70, Items.phaseFabric, 15));
             size = 3;
-            powerProduction = 1.6f;
+            powerProduction = 10f;
         }};
 
         thoriumReactor = new NuclearReactor("thorium-reactor"){{
@@ -3235,7 +3236,7 @@ public class Blocks{
         //region turrets
 
         duo = new ItemTurret("duo"){{
-            requirements(Category.turret, with(Items.copper, 35));
+            requirements(Category.turret, with(Items.copper, 15));
             ammo(
                 Items.copper,  new BasicBulletType(2.5f, 9){{
                     width = 7f;
@@ -3306,7 +3307,7 @@ public class Blocks{
         }};
 
         scatter = new ItemTurret("scatter"){{
-            requirements(Category.turret, with(Items.copper, 85, Items.lead, 45));
+            requirements(Category.turret, with(Items.copper, 25, Items.lead, 15));
             ammo(
                 Items.scrap, new FlakBulletType(4f, 3){{
                     lifetime = 60f;
@@ -3391,7 +3392,7 @@ public class Blocks{
         }};
 
         scorch = new ItemTurret("scorch"){{
-            requirements(Category.turret, with(Items.copper, 25, Items.graphite, 22));
+            requirements(Category.turret, with(Items.copper, 15, Items.graphite, 12));
             ammo(
                 Items.coal, new BulletType(3.35f, 17f){{
                     ammoMultiplier = 3f;
@@ -3435,7 +3436,7 @@ public class Blocks{
         }};
 
         hail = new ItemTurret("hail"){{
-            requirements(Category.turret, with(Items.copper, 40, Items.graphite, 17));
+            requirements(Category.turret, with(Items.copper, 20, Items.graphite, 10));
             ammo(
                 Items.graphite, new ArtilleryBulletType(3f, 20){{
                     knockback = 0.8f;
@@ -3499,7 +3500,7 @@ public class Blocks{
         }};
 
         wave = new LiquidTurret("wave"){{
-            requirements(Category.turret, with(Items.metaglass, 45, Items.lead, 75, Items.copper, 25));
+            requirements(Category.turret, with(Items.metaglass, 10, Items.lead, 10, Items.copper, 10));
             ammo(
                 Liquids.water,new LiquidBulletType(Liquids.water){{
                     knockback = 0.7f;
@@ -3525,15 +3526,15 @@ public class Blocks{
             shootCone = 50f;
             liquidCapacity = 10f;
             shootEffect = Fx.shootLiquid;
-            range = 110f;
+            range = 210f;
             scaledHealth = 250;
             flags = EnumSet.of(BlockFlag.turret, BlockFlag.extinguisher);
         }};
 
         //TODO these may work in space, but what's the point?
         lancer = new PowerTurret("lancer"){{
-            requirements(Category.turret, with(Items.copper, 60, Items.lead, 70, Items.silicon, 60, Items.titanium, 30));
-            range = 165f;
+            requirements(Category.turret, with(Items.copper, 20, Items.lead, 30, Items.silicon, 20, Items.titanium, 10));
+            range = 265f;
 
             shoot.firstShotDelay = 40f;
 
@@ -3564,7 +3565,7 @@ public class Blocks{
                 lifetime = 16f;
                 drawSize = 400f;
                 collidesAir = false;
-                length = 173f;
+                length = 273f;
                 ammoMultiplier = 1f;
                 pierceCap = 4;
             }};
@@ -3609,13 +3610,13 @@ public class Blocks{
         }};
 
         parallax = new TractorBeamTurret("parallax"){{
-            requirements(Category.turret, with(Items.silicon, 160, Items.titanium, 110, Items.graphite, 50));
+            requirements(Category.turret, with(Items.silicon, 10, Items.titanium, 10, Items.graphite, 5));
 
             hasPower = true;
             size = 2;
             force = 16f;
             scaledForce = 9f;
-            range = 300f;
+            range = 400f;
             damage = 0.5f;
             scaledHealth = 160;
             rotateSpeed = 12;
@@ -3698,7 +3699,7 @@ public class Blocks{
         }};
 
         salvo = new ItemTurret("salvo"){{
-            requirements(Category.turret, with(Items.copper, 100, Items.graphite, 80, Items.titanium, 50));
+            requirements(Category.turret, with(Items.copper, 10, Items.graphite, 8, Items.titanium, 5));
             ammo(
                 Items.copper,  new BasicBulletType(2.5f, 11){{
                     width = 7f;
@@ -3781,7 +3782,7 @@ public class Blocks{
             }};
 
             size = 2;
-            range = 190f;
+            range = 290f;
             reload = 31f;
             consumeAmmoOnce = false;
             ammoEjectBack = 3f;
@@ -3799,10 +3800,10 @@ public class Blocks{
         }};
 
         segment = new PointDefenseTurret("segment"){{
-            requirements(Category.turret, with(Items.silicon, 130, Items.thorium, 80, Items.phaseFabric, 40, Items.titanium, 40));
+            requirements(Category.turret, with(Items.silicon, 13, Items.thorium, 8, Items.phaseFabric, 4, Items.titanium, 4));
 
             scaledHealth = 250;
-            range = 180f;
+            range = 200f;
             hasPower = true;
             consumePower(8f);
             size = 2;
@@ -3813,7 +3814,7 @@ public class Blocks{
         }};
 
         tsunami = new LiquidTurret("tsunami"){{
-            requirements(Category.turret, with(Items.metaglass, 100, Items.lead, 400, Items.titanium, 250, Items.thorium, 100));
+            requirements(Category.turret, with(Items.metaglass, 10, Items.lead, 40, Items.titanium, 20, Items.thorium, 10));
             ammo(
                 Liquids.water, new LiquidBulletType(Liquids.water){{
                     lifetime = 49f;
@@ -3877,7 +3878,7 @@ public class Blocks{
         }};
 
         fuse = new ItemTurret("fuse"){{
-            requirements(Category.turret, with(Items.copper, 225, Items.graphite, 225, Items.thorium, 100));
+            requirements(Category.turret, with(Items.copper, 25, Items.graphite, 25, Items.thorium, 10));
 
             reload = 35f;
             shake = 4f;
@@ -3915,7 +3916,7 @@ public class Blocks{
         }};
 
         ripple = new ItemTurret("ripple"){{
-            requirements(Category.turret, with(Items.copper, 150, Items.graphite, 135, Items.titanium, 60));
+            requirements(Category.turret, with(Items.copper, 10, Items.graphite, 15, Items.titanium, 10));
             ammo(
                 Items.graphite, new ArtilleryBulletType(3f, 20){{
                     knockback = 0.8f;
@@ -4026,7 +4027,7 @@ public class Blocks{
         }};
 
         cyclone = new ItemTurret("cyclone"){{
-            requirements(Category.turret, with(Items.copper, 200, Items.titanium, 125, Items.plastanium, 80));
+            requirements(Category.turret, with(Items.copper, 20, Items.titanium, 15, Items.plastanium, 8));
             ammo(
                 Items.metaglass, new FlakBulletType(4f, 6){{
                     ammoMultiplier = 2f;
@@ -4145,7 +4146,7 @@ public class Blocks{
         foreshadow = new ItemTurret("foreshadow"){{
             float brange = range = 500f;
 
-            requirements(Category.turret, with(Items.copper, 1000, Items.metaglass, 600, Items.surgeAlloy, 300, Items.plastanium, 200, Items.silicon, 600));
+            requirements(Category.turret, with(Items.copper, 10, Items.metaglass, 60, Items.surgeAlloy, 30, Items.plastanium, 20, Items.silicon, 60));
             ammo(
                 Items.surgeAlloy, new RailBulletType(){{
                     shootEffect = Fx.instShoot;
@@ -4155,7 +4156,7 @@ public class Blocks{
                     pointEffect = Fx.instTrail;
                     despawnEffect = Fx.instBomb;
                     pointEffectSpace = 20f;
-                    damage = 1350;
+                    damage = 5350;
                     buildingDamageMultiplier = 0.2f;
                     maxDamageFraction = 0.6f;
                     pierceDamageFactor = 1f;
@@ -4187,7 +4188,7 @@ public class Blocks{
         }};
 
         spectre = new ItemTurret("spectre"){{
-            requirements(Category.turret, with(Items.copper, 900, Items.graphite, 300, Items.surgeAlloy, 250, Items.plastanium, 175, Items.thorium, 250));
+            requirements(Category.turret, with(Items.copper, 90, Items.graphite, 30, Items.surgeAlloy, 20, Items.plastanium, 15, Items.thorium, 20));
             ammo(
                 Items.graphite, new BasicBulletType(7.5f, 50){{
                     hitSize = 4.8f;
@@ -4236,7 +4237,7 @@ public class Blocks{
             recoilTime = reload * 2f;
             coolantMultiplier = 0.5f;
             ammoUseEffect = Fx.casing3;
-            range = 260f;
+            range = 480f;
             inaccuracy = 3f;
             recoil = 3f;
             shoot = new ShootAlternate(8f);
@@ -4252,13 +4253,13 @@ public class Blocks{
         }};
 
         meltdown = new LaserTurret("meltdown"){{
-            requirements(Category.turret, with(Items.copper, 1200, Items.lead, 350, Items.graphite, 300, Items.surgeAlloy, 325, Items.silicon, 325));
+            requirements(Category.turret, with(Items.copper, 10, Items.lead, 20, Items.graphite, 30, Items.surgeAlloy, 25, Items.silicon, 25));
             shootEffect = Fx.shootBigSmoke2;
             shootCone = 40f;
             recoil = 4f;
             size = 4;
             shake = 2f;
-            range = 195f;
+            range = 450f;
             reload = 90f;
             firingMoveFract = 0.5f;
             shootDuration = 230f;
@@ -4287,7 +4288,7 @@ public class Blocks{
         }};
 
         breach = new ItemTurret("breach"){{
-            requirements(Category.turret, with(Items.beryllium, 150, Items.silicon, 150, Items.graphite, 125));
+            requirements(Category.turret, with(Items.beryllium, 15, Items.silicon, 15, Items.graphite, 12));
 
             Effect sfe = new MultiEffect(Fx.shootBigColor, Fx.colorSparkBig);
 
@@ -6145,11 +6146,11 @@ public class Blocks{
         //region units
 
         groundFactory = new UnitFactory("ground-factory"){{
-            requirements(Category.units, with(Items.copper, 50, Items.lead, 120, Items.silicon, 80));
+            requirements(Category.units, with(Items.copper, 5, Items.lead, 12, Items.silicon, 8));
             plans = Seq.with(
-                new UnitPlan(UnitTypes.dagger, 60f * 15, with(Items.silicon, 10, Items.lead, 10)),
-                new UnitPlan(UnitTypes.crawler, 60f * 10, with(Items.silicon, 8, Items.coal, 10)),
-                new UnitPlan(UnitTypes.nova, 60f * 40, with(Items.silicon, 30, Items.lead, 20, Items.titanium, 20))
+                new UnitPlan(UnitTypes.dagger, 60f * 15, with(Items.silicon, 1, Items.lead, 1)),
+                new UnitPlan(UnitTypes.crawler, 60f * 10, with(Items.silicon, 8, Items.coal, 1)),
+                new UnitPlan(UnitTypes.nova, 60f * 20, with(Items.silicon, 3, Items.lead, 2, Items.titanium, 2))
             );
             size = 3;
             consumePower(1.2f);
@@ -6157,10 +6158,10 @@ public class Blocks{
         }};
 
         airFactory = new UnitFactory("air-factory"){{
-            requirements(Category.units, with(Items.copper, 60, Items.lead, 70));
+            requirements(Category.units, with(Items.copper, 6, Items.lead, 7));
             plans = Seq.with(
-                new UnitPlan(UnitTypes.flare, 60f * 15, with(Items.silicon, 15)),
-                new UnitPlan(UnitTypes.mono, 60f * 35, with(Items.silicon, 30, Items.lead, 15))
+                new UnitPlan(UnitTypes.flare, 60f * 15, with(Items.silicon, 1)),
+                new UnitPlan(UnitTypes.mono, 60f * 25, with(Items.silicon, 3, Items.lead, 1))
             );
             size = 3;
             consumePower(1.2f);
@@ -6168,10 +6169,10 @@ public class Blocks{
         }};
 
         navalFactory = new UnitFactory("naval-factory"){{
-            requirements(Category.units, with(Items.copper, 150, Items.lead, 130, Items.metaglass, 120));
+            requirements(Category.units, with(Items.copper, 15, Items.lead, 13, Items.metaglass, 12));
             plans = Seq.with(
-                new UnitPlan(UnitTypes.risso, 60f * 45f, with(Items.silicon, 20, Items.metaglass, 35)),
-                new UnitPlan(UnitTypes.retusa, 60f * 35f, with(Items.silicon, 15, Items.titanium, 20))
+                new UnitPlan(UnitTypes.risso, 60f * 30f, with(Items.silicon, 2, Items.metaglass, 3)),
+                new UnitPlan(UnitTypes.retusa, 60f * 25f, with(Items.silicon, 15, Items.titanium, 2))
             );
             size = 3;
             consumePower(1.2f);
@@ -6179,11 +6180,11 @@ public class Blocks{
         }};
 
         additiveReconstructor = new Reconstructor("additive-reconstructor"){{
-            requirements(Category.units, with(Items.copper, 200, Items.lead, 120, Items.silicon, 90));
+            requirements(Category.units, with(Items.copper, 20, Items.lead, 12, Items.silicon, 9));
 
             size = 3;
             consumePower(3f);
-            consumeItems(with(Items.silicon, 40, Items.graphite, 40));
+            consumeItems(with(Items.silicon, 4, Items.graphite, 4));
 
             constructTime = 60f * 10f;
 
@@ -6199,13 +6200,13 @@ public class Blocks{
         }};
 
         multiplicativeReconstructor = new Reconstructor("multiplicative-reconstructor"){{
-            requirements(Category.units, with(Items.lead, 650, Items.silicon, 450, Items.titanium, 350, Items.thorium, 650));
+            requirements(Category.units, with(Items.lead, 65, Items.silicon, 45, Items.titanium, 35, Items.thorium, 65));
 
             size = 5;
             consumePower(6f);
-            consumeItems(with(Items.silicon, 130, Items.titanium, 80, Items.metaglass, 40));
+            consumeItems(with(Items.silicon, 13, Items.titanium, 8, Items.metaglass, 4));
 
-            constructTime = 60f * 30f;
+            constructTime = 60f * 20f;
 
             upgrades.addAll(
                 new UnitType[]{UnitTypes.horizon, UnitTypes.zenith},
@@ -6219,14 +6220,14 @@ public class Blocks{
         }};
 
         exponentialReconstructor = new Reconstructor("exponential-reconstructor"){{
-            requirements(Category.units, with(Items.lead, 2000, Items.silicon, 1000, Items.titanium, 2000, Items.thorium, 750, Items.plastanium, 450, Items.phaseFabric, 600));
+            requirements(Category.units, with(Items.lead, 100, Items.silicon, 50, Items.titanium, 100, Items.thorium, 75, Items.plastanium, 45, Items.phaseFabric, 60));
 
             size = 7;
             consumePower(13f);
-            consumeItems(with(Items.silicon, 850, Items.titanium, 750, Items.plastanium, 650));
+            consumeItems(with(Items.silicon, 85, Items.titanium, 75, Items.plastanium, 65));
             consumeLiquid(Liquids.cryofluid, 1f);
 
-            constructTime = 60f * 60f * 1.5f;
+            constructTime = 60f * 50f;
             liquidCapacity = 60f;
 
             upgrades.addAll(
@@ -6241,14 +6242,14 @@ public class Blocks{
         }};
 
         tetrativeReconstructor = new Reconstructor("tetrative-reconstructor"){{
-            requirements(Category.units, with(Items.lead, 4000, Items.silicon, 3000, Items.thorium, 1000, Items.plastanium, 600, Items.phaseFabric, 600, Items.surgeAlloy, 800));
+            requirements(Category.units, with(Items.lead, 40, Items.silicon, 30, Items.thorium, 10, Items.plastanium, 6, Items.phaseFabric, 6, Items.surgeAlloy, 8));
 
             size = 9;
             consumePower(25f);
-            consumeItems(with(Items.silicon, 1000, Items.plastanium, 600, Items.surgeAlloy, 500, Items.phaseFabric, 350));
+            consumeItems(with(Items.silicon, 10, Items.plastanium, 6, Items.surgeAlloy, 5, Items.phaseFabric, 3));
             consumeLiquid(Liquids.cryofluid, 3f);
 
-            constructTime = 60f * 60f * 4;
+            constructTime = 60f * 60f;
             liquidCapacity = 180f;
 
             upgrades.addAll(
@@ -6263,7 +6264,7 @@ public class Blocks{
         }};
 
         repairPoint = new RepairTurret("repair-point"){{
-            requirements(Category.units, with(Items.lead, 30, Items.copper, 30, Items.silicon, 20));
+            requirements(Category.units, with(Items.lead, 3, Items.copper, 3, Items.silicon, 2));
             repairSpeed = 0.45f;
             repairRadius = 60f;
             beamWidth = 0.73f;
@@ -6272,7 +6273,7 @@ public class Blocks{
         }};
 
         repairTurret = new RepairTurret("repair-turret"){{
-            requirements(Category.units, with(Items.silicon, 90, Items.thorium, 80, Items.plastanium, 60));
+            requirements(Category.units, with(Items.silicon, 9, Items.thorium, 8, Items.plastanium, 6));
             size = 2;
             length = 6f;
             repairSpeed = 3f;
@@ -6289,22 +6290,22 @@ public class Blocks{
         //region units - erekir
 
         tankFabricator = new UnitFactory("tank-fabricator"){{
-            requirements(Category.units, with(Items.silicon, 200, Items.beryllium, 150));
+            requirements(Category.units, with(Items.silicon, 20, Items.beryllium, 15));
             size = 3;
             configurable = false;
-            plans.add(new UnitPlan(UnitTypes.stell, 60f * 35f, with(Items.beryllium, 40, Items.silicon, 50)));
-            researchCost = with(Items.beryllium, 200, Items.graphite, 80, Items.silicon, 80);
+            plans.add(new UnitPlan(UnitTypes.stell, 60f * 15f, with(Items.beryllium, 4, Items.silicon, 5)));
+            researchCost = with(Items.beryllium, 200, Items.graphite, 8, Items.silicon, 8);
             regionSuffix = "-dark";
             fogRadius = 3;
             consumePower(1.5f);
         }};
 
         shipFabricator = new UnitFactory("ship-fabricator"){{
-            requirements(Category.units, with(Items.silicon, 250, Items.beryllium, 200));
+            requirements(Category.units, with(Items.silicon, 25, Items.beryllium, 20));
 
             size = 3;
             configurable = false;
-            plans.add(new UnitPlan(UnitTypes.elude, 60f * 40f, with(Items.graphite, 50, Items.silicon, 70)));
+            plans.add(new UnitPlan(UnitTypes.elude, 60f * 20f, with(Items.graphite, 5, Items.silicon, 7)));
             regionSuffix = "-dark";
             fogRadius = 3;
             researchCostMultiplier = 0.5f;
@@ -6312,10 +6313,10 @@ public class Blocks{
         }};
 
         mechFabricator = new UnitFactory("mech-fabricator"){{
-            requirements(Category.units, with(Items.silicon, 200, Items.beryllium, 250, Items.tungsten, 10));
+            requirements(Category.units, with(Items.silicon, 20, Items.beryllium, 25, Items.tungsten, 10));
             size = 3;
             configurable = false;
-            plans.add(new UnitPlan(UnitTypes.merui, 60f * 40f, with(Items.beryllium, 50, Items.silicon, 70)));
+            plans.add(new UnitPlan(UnitTypes.merui, 60f * 25f, with(Items.beryllium, 5, Items.silicon, 7)));
             regionSuffix = "-dark";
             fogRadius = 3;
             researchCostMultiplier = 0.65f;
@@ -6323,15 +6324,15 @@ public class Blocks{
         }};
 
         tankRefabricator = new Reconstructor("tank-refabricator"){{
-            requirements(Category.units, with(Items.beryllium, 200, Items.tungsten, 80, Items.silicon, 100));
+            requirements(Category.units, with(Items.beryllium, 20, Items.tungsten, 8, Items.silicon, 10));
             regionSuffix = "-dark";
 
             size = 3;
             consumePower(3f);
             consumeLiquid(Liquids.hydrogen, 3f / 60f);
-            consumeItems(with(Items.silicon, 40, Items.tungsten, 30));
+            consumeItems(with(Items.silicon, 4, Items.tungsten, 3));
 
-            constructTime = 60f * 30f;
+            constructTime = 60f * 15f;
             researchCostMultiplier = 0.75f;
 
             upgrades.addAll(
@@ -6340,13 +6341,13 @@ public class Blocks{
         }};
 
         shipRefabricator = new Reconstructor("ship-refabricator"){{
-            requirements(Category.units, with(Items.beryllium, 250, Items.tungsten, 120, Items.silicon, 150, Items.oxide, 15));
+            requirements(Category.units, with(Items.beryllium, 25, Items.tungsten, 12, Items.silicon, 15, Items.oxide, 15));
             regionSuffix = "-dark";
 
             size = 3;
             consumePower(2.5f);
             consumeLiquid(Liquids.hydrogen, 3f / 60f);
-            consumeItems(with(Items.silicon, 60, Items.tungsten, 40));
+            consumeItems(with(Items.silicon, 6, Items.tungsten, 4));
 
             constructTime = 60f * 50f;
 
@@ -6354,19 +6355,19 @@ public class Blocks{
             new UnitType[]{UnitTypes.elude, UnitTypes.avert}
             );
 
-            researchCost = with(Items.beryllium, 500, Items.tungsten, 200, Items.silicon, 300, Items.oxide, 80);
+            researchCost = with(Items.beryllium, 50, Items.tungsten, 20, Items.silicon, 30, Items.oxide, 8);
         }};
 
         mechRefabricator = new Reconstructor("mech-refabricator"){{
-            requirements(Category.units, with(Items.beryllium, 250, Items.tungsten, 175, Items.silicon, 150));
+            requirements(Category.units, with(Items.beryllium, 25, Items.tungsten, 17, Items.silicon, 15));
             regionSuffix = "-dark";
 
             size = 3;
             consumePower(2.5f);
             consumeLiquid(Liquids.hydrogen, 3f / 60f);
-            consumeItems(with(Items.silicon, 50, Items.tungsten, 40));
+            consumeItems(with(Items.silicon, 5, Items.tungsten, 4));
 
-            constructTime = 60f * 45f;
+            constructTime = 60f * 25f;
             researchCostMultiplier = 0.75f;
 
             upgrades.addAll(
@@ -6376,7 +6377,7 @@ public class Blocks{
 
         //yes very silly name
         primeRefabricator = new Reconstructor("prime-refabricator"){{
-            requirements(Category.units, with(Items.thorium, 250, Items.oxide, 200, Items.tungsten, 200, Items.silicon, 400));
+            requirements(Category.units, with(Items.thorium, 25, Items.oxide, 20, Items.tungsten, 20, Items.silicon, 40));
             regionSuffix = "-dark";
 
             researchCostMultipliers.put(Items.thorium, 0.2f);
@@ -6384,9 +6385,9 @@ public class Blocks{
             size = 5;
             consumePower(4.5f);
             consumeLiquid(Liquids.nitrogen, 10f / 60f);
-            consumeItems(with(Items.thorium, 80, Items.silicon, 100));
+            consumeItems(with(Items.thorium, 8, Items.silicon, 10));
 
-            constructTime = 60f * 60f;
+            constructTime = 60f * 20f;
 
             upgrades.addAll(
             new UnitType[]{UnitTypes.locus, UnitTypes.precept},
@@ -6492,24 +6493,24 @@ public class Blocks{
         }};
 
         payloadMassDriver = new PayloadMassDriver("payload-mass-driver"){{
-            requirements(Category.units, with(Items.tungsten, 40, Items.silicon, 50, Items.graphite, 20));
+            requirements(Category.units, with(Items.tungsten, 4, Items.silicon, 5, Items.graphite, 2));
             regionSuffix = "-dark";
             size = 3;
             reload = 130f;
             chargeTime = 90f;
-            range = 700f;
+            range = 1000f;
             maxPayloadSize = 2.5f;
             fogRadius = 5;
             consumePower(0.5f);
         }};
 
         largePayloadMassDriver = new PayloadMassDriver("large-payload-mass-driver"){{
-            requirements(Category.units, with(Items.phaseFabric, 20, Items.tungsten, 200, Items.silicon, 200, Items.graphite, 100, Items.oxide, 30));
+            requirements(Category.units, with(Items.phaseFabric, 2, Items.tungsten, 20, Items.silicon, 20, Items.graphite, 10, Items.oxide, 30));
             regionSuffix = "-dark";
             size = 5;
             reload = 130f;
             chargeTime = 100f;
-            range = 2100f;
+            range = 3100f;
             maxPayloadSize = 4f;
             consumePower(3f);
         }};
@@ -6545,7 +6546,7 @@ public class Blocks{
 
         //yes this block is pretty much useless
         largeConstructor = new Constructor("large-constructor"){{
-            requirements(Category.units, with(Items.silicon, 150, Items.oxide, 100, Items.tungsten, 200, Items.thorium, 80));
+            requirements(Category.units, with(Items.silicon, 50, Items.oxide, 10, Items.tungsten, 20, Items.thorium, 40));
             regionSuffix = "-dark";
             hasPower = true;
             buildSpeed = 0.75f;
@@ -6578,7 +6579,7 @@ public class Blocks{
         //region sandbox
 
         powerSource = new PowerSource("power-source"){{
-            requirements(Category.power, BuildVisibility.sandboxOnly, with());
+            requirements(Category.power, BuildVisibility.shown, with());
             powerProduction = 1000000f / 60f;
             alwaysUnlocked = true;
         }};
@@ -6589,7 +6590,7 @@ public class Blocks{
         }};
 
         itemSource = new ItemSource("item-source"){{
-            requirements(Category.distribution, BuildVisibility.sandboxOnly, with());
+            requirements(Category.distribution, BuildVisibility.shown, with());
             alwaysUnlocked = true;
         }};
 
@@ -6599,7 +6600,7 @@ public class Blocks{
         }};
 
         liquidSource = new LiquidSource("liquid-source"){{
-            requirements(Category.liquid, BuildVisibility.sandboxOnly, with());
+            requirements(Category.liquid, BuildVisibility.shown, with());
             alwaysUnlocked = true;
         }};
 
@@ -6609,7 +6610,7 @@ public class Blocks{
         }};
 
         payloadSource = new PayloadSource("payload-source"){{
-            requirements(Category.units, BuildVisibility.sandboxOnly, with());
+            requirements(Category.units, BuildVisibility.shown, with());
             size = 5;
             alwaysUnlocked = true;
         }};
@@ -6673,22 +6674,22 @@ public class Blocks{
         }};
 
         advancedLaunchPad = new LaunchPad("advanced-launch-pad"){{
-            requirements(Category.effect, BuildVisibility.notLegacyLaunchPadOnly, with(Items.copper, 350, Items.silicon, 250, Items.lead, 300, Items.titanium, 200));
+            requirements(Category.effect, BuildVisibility.notLegacyLaunchPadOnly, with(Items.copper, 35, Items.silicon, 25, Items.lead, 30, Items.titanium, 20));
             size = 4;
-            itemCapacity = 100;
+            itemCapacity = 1000;
             launchTime = 60f * 30;
             liquidCapacity = 40f;
             hasPower = true;
             drawLiquid = Liquids.oil;
-            consumeLiquid(Liquids.oil, 9f/60f);
+            consumeLiquid(Liquids.oil, 4f/60f);
             consumePower(8f);
         }};
 
         landingPad = new LandingPad("landing-pad"){{
-            requirements(Category.effect, BuildVisibility.notLegacyLaunchPadOnly, with(Items.copper, 200, Items.graphite, 100, Items.titanium, 100));
+            requirements(Category.effect, BuildVisibility.notLegacyLaunchPadOnly, with(Items.copper, 20, Items.graphite, 10, Items.titanium, 10));
             size = 4;
 
-            itemCapacity = 100;
+            itemCapacity = 1000;
 
             coolingEffect = new RadialEffect(Fx.steamCoolSmoke, 4, 90f, 9.5f, 180f);
             liquidCapacity = 3000f;

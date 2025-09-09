@@ -10,7 +10,7 @@ public class PowerSource extends PowerNode{
         super(name);
         maxNodes = 100;
         outputsPower = true;
-        consumesPower = false;
+        consumesPower = true;//改这里可以变成可建造
         drawDisabled = true;
         //TODO maybe don't?
         envEnabled = Env.any;
