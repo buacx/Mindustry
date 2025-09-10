@@ -1379,7 +1379,7 @@ public class Blocks{
         }};
 
         atmosphericConcentrator = new HeatCrafter("atmospheric-concentrator"){{
-            requirements(Category.crafting, with(Items.oxide, 60, Items.beryllium, 180, Items.silicon, 150));
+            requirements(Category.crafting, with(Items.oxide, 20, Items.beryllium, 10, Items.silicon, 10));
             size = 3;
             hasLiquids = true;
 
@@ -1924,6 +1924,7 @@ public class Blocks{
             consumePower(3.50f);
             size = 2;
             speedBoost=3.5f;
+            range = 500f;
             consumeItem(Items.phaseFabric).boost();
         }};
 
@@ -2569,9 +2570,9 @@ public class Blocks{
         }};
 
         rtgGenerator = new ConsumeGenerator("rtg-generator"){{
-            requirements(Category.power, with(Items.lead, 100, Items.silicon, 75, Items.phaseFabric, 25, Items.plastanium, 75, Items.thorium, 50));
+            requirements(Category.power, with(Items.lead, 10, Items.silicon, 7, Items.phaseFabric, 5, Items.plastanium, 7, Items.thorium, 5));
             size = 2;
-            powerProduction = 15f;
+            powerProduction = 35f;
             itemDuration = 60 * 14f;
             envEnabled = Env.any;
             generateEffect = Fx.generatespark;
@@ -2582,14 +2583,14 @@ public class Blocks{
         }};
 
         solarPanel = new SolarGenerator("solar-panel"){{
-            requirements(Category.power, with(Items.lead, 10, Items.silicon, 8));
-            powerProduction = 5f;
+            requirements(Category.power, with(Items.lead, 5, Items.silicon,4));
+            powerProduction = 25f;
         }};
 
         largeSolarPanel = new SolarGenerator("solar-panel-large"){{
-            requirements(Category.power, with(Items.lead, 60, Items.silicon, 70, Items.phaseFabric, 15));
+            requirements(Category.power, with(Items.lead, 6, Items.silicon, 7, Items.phaseFabric, 5));
             size = 3;
-            powerProduction = 10f;
+            powerProduction = 50f;
         }};
 
         thoriumReactor = new NuclearReactor("thorium-reactor"){{
@@ -2737,7 +2738,7 @@ public class Blocks{
         }};
 
         fluxReactor = new VariableReactor("flux-reactor"){{
-            requirements(Category.power, with(Items.graphite, 300, Items.carbide, 100, Items.oxide, 100, Items.silicon, 600, Items.surgeAlloy, 200));
+            requirements(Category.power, with(Items.graphite, 30, Items.carbide, 10, Items.oxide, 10, Items.silicon, 60, Items.surgeAlloy, 20));
             powerProduction = 265f;
             maxHeat = 150f;
 
@@ -2773,7 +2774,7 @@ public class Blocks{
         }};
 
         neoplasiaReactor = new HeaterGenerator("neoplasia-reactor"){{
-            requirements(Category.power, with(Items.tungsten, 750, Items.carbide, 300, Items.oxide, 150, Items.silicon, 500, Items.phaseFabric, 150, Items.surgeAlloy, 200));
+            requirements(Category.power, with(Items.tungsten, 50, Items.carbide, 30, Items.oxide, 50, Items.silicon, 50, Items.phaseFabric, 10, Items.surgeAlloy, 20));
 
             size = 5;
             liquidCapacity = 80f;
@@ -4156,7 +4157,7 @@ public class Blocks{
                     pointEffect = Fx.instTrail;
                     despawnEffect = Fx.instBomb;
                     pointEffectSpace = 20f;
-                    damage = 5350;
+                    damage = 1350;
                     buildingDamageMultiplier = 0.2f;
                     maxDamageFraction = 0.6f;
                     pierceDamageFactor = 1f;
@@ -4269,7 +4270,7 @@ public class Blocks{
             envEnabled |= Env.space;
 
             shootType = new ContinuousLaserBulletType(78){{
-                length = 200f;
+                length = 500f;
                 hitEffect = Fx.hitMeltdown;
                 hitColor = Pal.meltdownHit;
                 status = StatusEffects.melting;
@@ -6200,7 +6201,7 @@ public class Blocks{
         }};
 
         multiplicativeReconstructor = new Reconstructor("multiplicative-reconstructor"){{
-            requirements(Category.units, with(Items.lead, 65, Items.silicon, 45, Items.titanium, 35, Items.thorium, 65));
+            requirements(Category.units, with(Items.lead, 15, Items.silicon, 25, Items.titanium, 15, Items.thorium, 15));
 
             size = 5;
             consumePower(6f);
@@ -6220,14 +6221,14 @@ public class Blocks{
         }};
 
         exponentialReconstructor = new Reconstructor("exponential-reconstructor"){{
-            requirements(Category.units, with(Items.lead, 100, Items.silicon, 50, Items.titanium, 100, Items.thorium, 75, Items.plastanium, 45, Items.phaseFabric, 60));
+            requirements(Category.units, with(Items.lead, 10, Items.silicon, 20, Items.titanium, 10, Items.thorium, 25, Items.plastanium, 25, Items.phaseFabric, 20));
 
             size = 7;
             consumePower(13f);
             consumeItems(with(Items.silicon, 85, Items.titanium, 75, Items.plastanium, 65));
             consumeLiquid(Liquids.cryofluid, 1f);
 
-            constructTime = 60f * 50f;
+            constructTime = 60f * 40f;
             liquidCapacity = 60f;
 
             upgrades.addAll(
@@ -6249,7 +6250,7 @@ public class Blocks{
             consumeItems(with(Items.silicon, 10, Items.plastanium, 6, Items.surgeAlloy, 5, Items.phaseFabric, 3));
             consumeLiquid(Liquids.cryofluid, 3f);
 
-            constructTime = 60f * 60f;
+            constructTime = 60f * 50f;
             liquidCapacity = 180f;
 
             upgrades.addAll(
@@ -6397,12 +6398,12 @@ public class Blocks{
         }};
 
         tankAssembler = new UnitAssembler("tank-assembler"){{
-            requirements(Category.units, with(Items.thorium, 500, Items.oxide, 150, Items.carbide, 80, Items.silicon, 650));
+            requirements(Category.units, with(Items.thorium, 20, Items.oxide, 10, Items.carbide, 8, Items.silicon, 6));
             regionSuffix = "-dark";
             size = 5;
             plans.add(
-            new AssemblerUnitPlan(UnitTypes.vanquish, 60f * 50f, PayloadStack.list(UnitTypes.stell, 4, Blocks.tungstenWallLarge, 10)),
-            new AssemblerUnitPlan(UnitTypes.conquer, 60f * 60f * 3f, PayloadStack.list(UnitTypes.locus, 6, Blocks.carbideWallLarge, 20))
+            new AssemblerUnitPlan(UnitTypes.vanquish, 60f * 50f, PayloadStack.list(UnitTypes.stell, 4, Blocks.tungstenWallLarge, 5)),
+            new AssemblerUnitPlan(UnitTypes.conquer, 60f * 60f * 3f, PayloadStack.list(UnitTypes.locus, 6, Blocks.carbideWallLarge, 5))
             );
             areaSize = 13;
             researchCostMultiplier = 0.4f;
@@ -6412,12 +6413,12 @@ public class Blocks{
         }};
 
         shipAssembler = new UnitAssembler("ship-assembler"){{
-            requirements(Category.units, with(Items.carbide, 100, Items.oxide, 200, Items.tungsten, 550, Items.silicon, 900, Items.thorium, 400));
+            requirements(Category.units, with(Items.carbide, 10, Items.oxide, 20, Items.tungsten, 20, Items.silicon, 9, Items.thorium, 4));
             regionSuffix = "-dark";
             size = 5;
             plans.add(
-            new AssemblerUnitPlan(UnitTypes.quell, 60f * 60f, PayloadStack.list(UnitTypes.elude, 4, Blocks.berylliumWallLarge, 12)),
-            new AssemblerUnitPlan(UnitTypes.disrupt, 60f * 60f * 3f, PayloadStack.list(UnitTypes.avert, 6, Blocks.carbideWallLarge, 20))
+            new AssemblerUnitPlan(UnitTypes.quell, 60f * 60f, PayloadStack.list(UnitTypes.elude, 4, Blocks.berylliumWallLarge, 6)),
+            new AssemblerUnitPlan(UnitTypes.disrupt, 60f * 60f * 3f, PayloadStack.list(UnitTypes.avert, 6, Blocks.carbideWallLarge, 8))
             );
             areaSize = 13;
 
@@ -6426,13 +6427,13 @@ public class Blocks{
         }};
 
         mechAssembler = new UnitAssembler("mech-assembler"){{
-            requirements(Category.units, with(Items.carbide, 200, Items.thorium, 600, Items.oxide, 200, Items.tungsten, 550, Items.silicon, 1000));
+            requirements(Category.units, with(Items.carbide, 20, Items.thorium, 60, Items.oxide, 20, Items.tungsten, 20, Items.silicon, 10));
             regionSuffix = "-dark";
             size = 5;
             //TODO different reqs
             plans.add(
-            new AssemblerUnitPlan(UnitTypes.tecta, 60f * 70f, PayloadStack.list(UnitTypes.merui, 5, Blocks.tungstenWallLarge, 12)),
-            new AssemblerUnitPlan(UnitTypes.collaris, 60f * 60f * 3f, PayloadStack.list(UnitTypes.cleroi, 6, Blocks.carbideWallLarge, 20))
+            new AssemblerUnitPlan(UnitTypes.tecta, 60f * 70f, PayloadStack.list(UnitTypes.merui, 5, Blocks.tungstenWallLarge, 6)),
+            new AssemblerUnitPlan(UnitTypes.collaris, 60f * 60f * 3f, PayloadStack.list(UnitTypes.cleroi, 6, Blocks.carbideWallLarge, 1))
             );
             areaSize = 13;
 
@@ -6442,7 +6443,7 @@ public class Blocks{
 
         //TODO requirements / only accept inputs
         basicAssemblerModule = new UnitAssemblerModule("basic-assembler-module"){{
-            requirements(Category.units, with(Items.carbide, 300, Items.thorium, 500, Items.oxide, 250, Items.phaseFabric, 400));
+            requirements(Category.units, with(Items.carbide, 30, Items.thorium, 50, Items.oxide, 20, Items.phaseFabric, 40));
             consumePower(3.5f);
             regionSuffix = "-dark";
             researchCostMultiplier = 0.75f;
@@ -6451,7 +6452,7 @@ public class Blocks{
         }};
 
         unitRepairTower = new RepairTower("unit-repair-tower"){{
-            requirements(Category.units, with(Items.graphite, 90, Items.silicon, 90, Items.tungsten, 80));
+            requirements(Category.units, with(Items.graphite, 20, Items.silicon,20, Items.tungsten, 10));
 
             size = 2;
             range = 100f;
@@ -6697,7 +6698,7 @@ public class Blocks{
         }};
 
         interplanetaryAccelerator = new Accelerator("interplanetary-accelerator"){{
-            requirements(Category.effect, BuildVisibility.campaignOnly, with(Items.copper, 16000, Items.silicon, 11000, Items.thorium, 13000, Items.titanium, 12000, Items.surgeAlloy, 6000, Items.phaseFabric, 5000));
+            requirements(Category.effect, BuildVisibility.campaignOnly, with(Items.copper, 160, Items.silicon, 110, Items.thorium, 130, Items.titanium, 120, Items.surgeAlloy, 60, Items.phaseFabric, 50));
             researchCostMultiplier = 0.1f;
             powerBufferRequirement = 1_000_000f;
             size = 7;
